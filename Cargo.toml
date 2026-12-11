@@ -1,0 +1,24 @@
+[package]
+name = "nestrs-nest-outbox"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+description = "Reusable transactional outbox on PostgreSQL and MySQL"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-outbox"
+readme = "README.md"
+
+[lib]
+name = "nest_outbox"
+path = "index.rs"
+
+[[bin]]
+name = "nest-outbox"
+path = "sql/cli.rs"
+
+[dependencies]
+nest-store-kit = { package = "nestrs-store-kit", path = "../nestrs-store-kit", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
